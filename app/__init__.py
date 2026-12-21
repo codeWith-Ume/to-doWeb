@@ -11,7 +11,10 @@ def create_app():
 
     app.config.from_object(Config) #it loads settings from config.py
 
-    db.init_app(app)       
+    db.init_app(app)  
+
+    from app.models import Task
+         
     migrate.init_app(app, db)
 
     return app
